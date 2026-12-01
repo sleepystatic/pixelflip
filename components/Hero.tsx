@@ -2,7 +2,9 @@
 
 import React from 'react';
 import { ScreenshotShowcase } from './ScreenshotShowcase';
+import { PixelFlipGrid } from './PixelFlipGrid';
 import { getDashboardSignupUrl } from '../lib/site';
+import { TRIAL_DAYS } from '../lib/pricing';
 
 /**
  * Speed is the pitch. Every marketplace tool can find a deal eventually; the
@@ -20,18 +22,8 @@ export const Hero: React.FC = () => {
       id="top"
       className="relative px-4 pt-16 pb-24 sm:pt-24 scroll-mt-24 overflow-hidden"
     >
-      {/* faint pixel grid */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              repeating-linear-gradient(0deg, #764ba2 0px, #764ba2 2px, transparent 2px, transparent 20px),
-              repeating-linear-gradient(90deg, #764ba2 0px, #764ba2 2px, transparent 2px, transparent 20px)
-            `,
-          }}
-        />
-      </div>
+      {/* faint pixel grid; squares near the mouse flip over */}
+      <PixelFlipGrid />
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         <span
@@ -70,7 +62,7 @@ export const Hero: React.FC = () => {
             className="inline-block border-2 border-brand-dark bg-brand-primary px-8 py-4 font-mono text-lg font-bold text-white hover:opacity-90"
             style={{ boxShadow: '0 0 0 3px #2D3748, 0 5px 0 0 #2D3748' }}
           >
-            Sign up
+            Start free trial
           </a>
           <a
             href="#how"
@@ -79,6 +71,10 @@ export const Hero: React.FC = () => {
             See how it works
           </a>
         </div>
+        <p className="mt-4 font-mono text-xs text-gray-200">
+          {TRIAL_DAYS} days free on either plan. Card required; cancel before it ends
+          and you aren&apos;t charged.
+        </p>
       </div>
 
       {/* The product, immediately. */}

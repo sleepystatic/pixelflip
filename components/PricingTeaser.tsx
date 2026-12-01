@@ -41,7 +41,7 @@ export function PricingTeaser() {
               boxShadow: '0 0 0 3px #2D3748, 0 4px 0 0 #2D3748',
             }}
           >
-            Sign up
+            Start free trial
           </a>
         </div>
       </div>

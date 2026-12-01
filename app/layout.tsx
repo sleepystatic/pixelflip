@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { Footer } from '@/components/Footer'
 import { CookieConsent } from '@/components/CookieConsent'
-import { getDashboardSignupUrl, getSiteUrl } from '@/lib/site'
+import { getDashboardSignupUrl, getDashboardUrl, getSiteUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   // metadataBase resolves every relative canonical / OG url in child pages to
@@ -21,6 +21,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  // Both nav buttons go to the dashboard: "Dashboard" to its login for returning
+  // users, "Free trial" straight to its create-account form. (These replaced the
+  // waitlist button on 2026-12-01.)
+  const dashboard = getDashboardUrl()
   const dashboardSignup = getDashboardSignupUrl()
 
   return (
@@ -37,13 +41,13 @@ export default function RootLayout({
             {/* Mobile: button | centered brand | button */}
             <div className="grid grid-cols-3 items-center gap-2 md:hidden">
               <a
-                href={dashboardSignup}
+                href={dashboard}
                 className="justify-self-start font-mono font-bold px-3 py-2 bg-white text-brand-primary border-2 border-brand-dark hover:bg-gray-50 transition whitespace-nowrap text-xs"
                 style={{
                   boxShadow: '0 0 0 2px #2D3748, 0 3px 0 0 #2D3748'
                 }}
               >
-                Sign up
+                Dashboard
               </a>
               <a href="/" className="flex items-center justify-center gap-2 hover:opacity-80 transition">
                 <img
@@ -58,13 +62,13 @@ export default function RootLayout({
                 </span>
               </a>
               <a
-                href="/#waitlist"
+                href={dashboardSignup}
                 className="justify-self-end font-mono font-bold px-3 py-2 bg-brand-primary text-white hover:bg-purple-700 transition whitespace-nowrap text-xs"
                 style={{
                   boxShadow: '0 0 0 3px #2D3748, 0 4px 0 0 #2D3748'
                 }}
               >
-                Waitlist
+                Free trial
               </a>
             </div>
 
@@ -106,22 +110,22 @@ export default function RootLayout({
 
               <div className="flex items-center gap-3">
                 <a
-                  href={dashboardSignup}
+                  href={dashboard}
                   className="font-mono font-bold px-4 py-2 bg-white text-brand-primary border-2 border-brand-dark hover:bg-gray-50 transition whitespace-nowrap text-sm sm:px-5"
                   style={{
                     boxShadow: '0 0 0 2px #2D3748, 0 3px 0 0 #2D3748'
                   }}
                 >
-                  Sign up
+                  Dashboard
                 </a>
                 <a
-                  href="/#waitlist"
+                  href={dashboardSignup}
                   className="font-mono font-bold px-4 py-2 sm:px-6 bg-brand-primary text-white hover:bg-purple-700 transition whitespace-nowrap text-sm"
                   style={{
                     boxShadow: '0 0 0 3px #2D3748, 0 4px 0 0 #2D3748'
                   }}
                 >
-                  Join waitlist
+                  Start free trial
                 </a>
               </div>
             </div>

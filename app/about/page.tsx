@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getDashboardSignupUrl } from '@/lib/site'
 import { PAGE_BACKDROP } from '@/lib/backgrounds'
+import { TRIAL_DAYS } from '@/lib/pricing'
 
 export default function AboutPage() {
   const dashboardSignup = getDashboardSignupUrl()
@@ -36,22 +37,19 @@ export default function AboutPage() {
 
           <p>
             The product is still in active development: we&apos;re hardening
-            scrapers, expanding coverage, and tightening quality before a broad
-            launch. If you want the polished experience first, stay on the{' '}
-            <Link href="/#waitlist" className="font-bold text-brand-primary hover:underline">
-              waitlist
-            </Link>
-            .
+            scrapers, expanding coverage, and tightening quality ahead of a broad
+            launch, and every early account helps us get there.
           </p>
 
           <h2 className="mb-4 mt-10 font-mono text-3xl font-bold text-brand-primary">
             Pre-beta
           </h2>
           <p>
-            Already comfortable with rough edges? Create an account in the app to
-            join the pre-beta. It&apos;s a{' '}
+            Accounts are open now. It&apos;s a{' '}
             <span className="font-bold text-brand-dark">paid product</span>—there
-            is no free plan today—but pre-beta pricing is{' '}
+            is no free plan—but both plans start with a{' '}
+            <span className="font-bold text-brand-dark">{TRIAL_DAYS}-day free trial</span>,
+            and pre-beta pricing is{' '}
             <span className="font-bold text-brand-dark">half off and grandfathered</span>{' '}
             for early adopters who help stress-test the system: join now and you
             keep that rate after launch.
@@ -61,7 +59,7 @@ export default function AboutPage() {
               href={dashboardSignup}
               className="font-bold text-brand-primary hover:underline"
             >
-              Open dashboard signup →
+              Start your free trial →
             </a>
           </p>
 

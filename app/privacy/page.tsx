@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
           <h2 className="mb-4 mt-8 text-2xl font-bold">Information We Collect</h2>
           <p>
-            When you join the waitlist or create a PixelFlip account, we collect
+            When you create a PixelFlip account (or joined our earlier waitlist), we collect
             identifiers such as your email address. As you use the service, we
             store the preferences you configure (for example saved searches,
             price thresholds, and notification settings).

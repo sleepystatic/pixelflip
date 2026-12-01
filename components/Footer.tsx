@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               href={dashboardSignup}
               className="mt-4 inline-block font-mono text-sm font-bold text-brand-primary hover:underline"
             >
-              Pre-beta signup →
+              Start your free trial →
             </a>
           </div>
 

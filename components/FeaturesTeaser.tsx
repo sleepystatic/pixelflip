@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PixelBox } from './PixelBox'
+import { PixelFlipGrid } from './PixelFlipGrid'
 
 const highlights = [
   {
@@ -19,12 +20,14 @@ const highlights = [
 export function FeaturesTeaser() {
   return (
     <section
-      className="px-4 py-16"
+      className="relative overflow-hidden px-4 py-16"
       style={{
         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       }}
     >
-      <div className="mx-auto max-w-5xl">
+      {/* Same texture and flip as the hero. */}
+      <PixelFlipGrid />
+      <div className="relative z-10 mx-auto max-w-5xl">
         <h2 className="mb-4 text-center font-mono text-3xl font-bold text-white md:text-4xl">
           What PixelFlip does
         </h2>

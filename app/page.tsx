@@ -3,7 +3,7 @@ import { HowItWorks } from '../components/HowItWorks';
 import { FeaturesTeaser } from '../components/FeaturesTeaser';
 import { PricingTeaser } from '../components/PricingTeaser';
 import { ScreenshotShowcase } from '../components/ScreenshotShowcase';
-import { Waitlist } from '../components/Waitlist';
+import { TrialCta } from '../components/TrialCta';
 
 /**
  * Section order is driven by the background rhythm as much as the narrative:
@@ -13,10 +13,11 @@ import { Waitlist } from '../components/Waitlist';
  * order for a landing page anyway.
  *
  *   Hero (purple) → How it works (white) → Listings (purple)
- *   → Pricing (white) → Features (purple) → Waitlist (white) → Footer
+ *   → Pricing (white) → Features (purple) → Free trial (white) → Footer
  *
- * Waitlist is last so the page closes on the ask, and it is the anchor every
- * `/#waitlist` link in the nav and the about page points at.
+ * The free-trial call to action is last so the page closes on the ask. It
+ * replaced the waitlist on 2026-12-01 and still carries a `waitlist` anchor, so
+ * old `/#waitlist` links land on it.
  */
 export default function Home() {
   return (
@@ -67,7 +68,7 @@ export default function Home() {
 
       <FeaturesTeaser />
 
-      <Waitlist />
+      <TrialCta />
     </main>
   );
 }

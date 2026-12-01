@@ -1,11 +1,31 @@
 /**
- * Full URL to your dashboard sign-up / create-account flow (pre-beta).
- * Set in .env.local as NEXT_PUBLIC_DASHBOARD_SIGNUP_URL
+ * The dashboard app. Every "Dashboard" / "Start free trial" button points here.
+ *
+ * NEXT_PUBLIC_DASHBOARD_SIGNUP_URL is the dashboard's ROOT despite the name
+ * (it predates the free trial). The fallback is the production dashboard rather
+ * than '#': a missing env var on Vercel used to turn every sign-up button on
+ * the site into a link to nowhere.
+ */
+const DEFAULT_DASHBOARD_URL = 'https://dashboard.pixelflip.app/'
+
+export function getDashboardUrl(): string {
+  return process.env.NEXT_PUBLIC_DASHBOARD_SIGNUP_URL?.trim() || DEFAULT_DASHBOARD_URL
+}
+
+/**
+ * The dashboard opened straight on its CREATE ACCOUNT form (`?signup=1`, read
+ * by the dashboard's Auth.js), which is where the free trial starts. A
+ * dashboard that predates that param simply shows its login screen, with the
+ * sign-up toggle one click away.
  */
 export function getDashboardSignupUrl(): string {
-  const url = process.env.NEXT_PUBLIC_DASHBOARD_SIGNUP_URL?.trim()
-  if (url) return url
-  return '#'
+  try {
+    const url = new URL(getDashboardUrl())
+    url.searchParams.set('signup', '1')
+    return url.toString()
+  } catch {
+    return `${DEFAULT_DASHBOARD_URL}?signup=1`
+  }
 }
 
 export function isDashboardSignupConfigured(): boolean {
