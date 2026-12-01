@@ -17,11 +17,15 @@ export const FAQ: React.FC = () => {
     },
     {
       question: 'How fast are the notifications?',
-      answer: 'Notification speed depends on your plan. Basic scans every 10 minutes and Pro every 5 minutes. All notifications are sent as soon as a scan completes.',
+      answer: 'Notification speed depends on your plan. Basic scans every term every 10 minutes. Pro scans up to 3 priority terms every 5 minutes and the rest every 10. All notifications are sent as soon as a scan completes.',
     },
     {
       question: 'Can I change my plan later?',
       answer: 'Absolutely! You can upgrade or downgrade your plan at any time. When upgrading, you\'ll be charged the prorated difference. When downgrading, the change takes effect at your next billing cycle.',
+    },
+    {
+      question: 'Is there a free trial?',
+      answer: 'Yes: 3 days free on either plan. A card is required to start, and if you cancel before the trial ends you are not charged. One free trial per person, so if you, your card or your billing address has had one before, billing starts right away.',
     },
     {
       question: 'Do you offer refunds?',

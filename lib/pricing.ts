@@ -13,6 +13,12 @@
  * If you loosen a limit in the backend, change it here too or the page lies.
  */
 
+/**
+ * Free-trial length. Must match TRIAL_DAYS in the backend (trial_guard.py, default 3),
+ * which is what Stripe actually grants; 0 there means no trial, so remove the line below.
+ */
+export const TRIAL_DAYS = 3
+
 /** Flip to false when pre-beta ends; the struck-through prices become the real ones. */
 export const PREBETA_ACTIVE = true
 
@@ -37,6 +43,7 @@ export const plans: Plan[] = [
     period: 'per month',
     blurb: 'Find what you’re looking for.',
     features: [
+      `${TRIAL_DAYS}-day free trial, card required`,
       'Scans every 10 minutes',
       'Craigslist, OfferUp and Mercari',
       'Up to 3 search terms',
@@ -53,9 +60,12 @@ export const plans: Plan[] = [
     period: 'per month',
     blurb: 'For serious resellers.',
     features: [
-      'Scans every 5 minutes — twice as fast as Basic',
-      'Facebook Marketplace, the largest of the four',
+      // Only max_priority_terms (3) of the 10 can run at 5 minutes — the rest
+      // run at Basic's 10. Keep in step with _plan_limits in the backend's app.py.
+      `${TRIAL_DAYS}-day free trial, card required`,
       'Up to 10 search terms',
+      '3 priority terms scanned every 5 minutes, twice as fast as Basic',
+      'Facebook Marketplace, the largest of the four',
       'AI image filtering to cut false matches',
       'Priority email support',
       'Everything in Basic',

@@ -31,7 +31,7 @@ const featureGroups: { title: string; items: string[] }[] = [
   {
     title: 'Speed & accuracy',
     items: [
-      'Scans as often as every 5 minutes on Pro and every 10 on Basic; choose a slower interval whenever you want fewer interruptions.',
+      'Pro scans up to 3 priority terms every 5 minutes and the rest every 10; Basic scans every 10. Choose a slower interval on any term whenever you want fewer interruptions.',
       'Duplicate and repost detection by both link and title fingerprint, across all four marketplaces.',
       'AI image filtering on Pro drops listings whose photos clearly are not the item you asked for.',
       'Mark a listing sold or not-a-deal and it stops appearing, along with anything sharing its fingerprint.',

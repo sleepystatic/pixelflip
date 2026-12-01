@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
               {/* Static here on purpose — the animated mark lives in the
                   navbar; two spinning logos on one screen compete. */}
               <img
-                src="logo.gif"
+                src="/logo.gif"
                 alt="PixelFlip Logo"
                 width={44}
                 height={44}

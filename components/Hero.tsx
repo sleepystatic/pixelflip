@@ -60,8 +60,8 @@ export const Hero: React.FC = () => {
           moment something matches.
         </p>
         <p className="mx-auto mt-3 max-w-xl font-mono text-xs text-gray-200">
-          Facebook Marketplace and 5-minute scans are Pro features. Basic scans
-          the other three every 10 minutes.
+          Facebook Marketplace and 5-minute scans (on up to 3 terms) are Pro
+          features. Basic scans the other three every 10 minutes.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
